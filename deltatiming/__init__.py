@@ -3,14 +3,14 @@ class Deltatime:
     def __init__(self):
         self._last_time = time.perf_counter()
         self._time_scale = 1.0
+        self._paused = False
 
     def tick(self):
         """Call this once per frame to update the internal timer."""
-        if not self._paused:
-            self._last_time = time.perf_counter()
+        self._last_time = time.perf_counter()
 
     def get_delta(self):
-        """Returns the time since the last tick. Only valid after tick()."""
+        """Returns the time sillnce the last tick. Only valid after tick()."""
         return (time.perf_counter() - self._last_time) * self._time_scale
 
     def set_time_scale(self, value):
@@ -33,6 +33,15 @@ class Deltatime:
             if real_delta == 0:
                 return 0
             return 1.0 / real_delta
+
+    def toggle_paused(self):
+        self._paused = not self._paused
+
+    def set_paused(self, value: bool):
+        self._paused = value
+
+    def is_paused(self):
+        return self._paused
 
 __all__ = [
     "Deltatime"
