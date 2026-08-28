@@ -35,12 +35,19 @@ class Deltatime:
             return 1.0 / real_delta
 
     def toggle_paused(self):
+        """Toggles whether deltatime is paused. No need to call tick() afterwards"""
         self._paused = not self._paused
+        if not self._paused:
+            self.tick()
 
     def set_paused(self, value: bool):
+        """Explicitly sets whether deltatime is paused. No need to call tick() afterwards"""
         self._paused = value
+        if not self._paused:
+            self.tick()
 
     def is_paused(self):
+        """Returns a bool value of whether deltatime is paused or not."""
         return self._paused
 
 __all__ = [
